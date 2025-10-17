@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "jenkins_tower"
+version = "1.0.0"
+description = "A Jenkins daemon for M4T Tower Light integration"
+authors = ["Jean-Philippe Legault <JLEGAUL7@ford.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+python-jenkins = "^1.8.3"
+m4t_tower_light = { git = "https://github.com/jeanlego/m4t_tower_light.git" }
+
+[tool.poetry.scripts]
+jenkins_tower = "jenkins_tower:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
