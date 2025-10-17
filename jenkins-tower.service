@@ -1,0 +1,10 @@
+[Unit]
+Description=Jenkins Tower Service
+
+[Service]
+ExecStart=/home/jlegaul7/.local/bin/jenkins_tower https://pae-build.ford.com hpcc/post-merge
+Restart=on-failure
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
