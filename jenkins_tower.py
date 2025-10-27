@@ -11,7 +11,7 @@ logging.getLogger("urllib3").setLevel(logging.WARNING)
 
 class StatusLight():
     _map = {
-        "SUCCESS": "off",
+        "SUCCESS": "green",
         "FAILURE": "red",
         "UNSTABLE": "yellow",
     }
@@ -53,13 +53,9 @@ def main():
     build = None
     while True:
         buildid = server.get_job_info(args.jobname)['lastCompletedBuild']['number']
-        if buildid != last_build_number:
-            last_build_number = buildid
-            logger.info(f"Latest completed build: {last_build_number}")            
-            build = server.get_build_info(args.jobname, last_build_number)
-            light.set(build['result'])
-        else:
-            logger.debug("No new build completed")
+        logger.info(f"Latest completed build: {buildid}")            
+        build = server.get_build_info(args.jobname, buildid)
+        light.set(build['result'])
         time.sleep(args.period)
 
 
